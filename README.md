@@ -14,19 +14,19 @@
 
 ## DAFTAR FITUR & DESAIN YANG DIIMPLEMENTASIKAN
 
-Aplikasi **BinaMart** ini mengonsumsi REST API Supabase + Express secara penuh dengan fitur-fitur premium berikut:
+Aplikasi **BinaMart** ini mengonsumsi REST API Supabase + Express secara penuh dengan fitur-fitur berikut:
 
-### 1. Modul Autentikasi & Profil (Soal 1)
+### 1. Autentikasi & Profil
 - **Halaman Register**: Input Nama Lengkap, Email, Password dengan validasi data lengkap, email valid, serta password minimal 6 karakter.
 - **Halaman Login**: Autentikasi token Bearer JWT dengan penyimpanan lokal aman (`SharedPreferences`) dan fitur *auto-login* instan jika token masih aktif.
 - **Halaman Profil**: Menampilkan data pengguna dari `/auth/profile`, fitur pembaruan Nama Lengkap & Nomor Telepon via method `PUT`, serta tombol Logout terintegrasi.
 
-### 2. Modul Katalog Produk (Soal 2)
+### 2. Katalog Produk
 - **Daftar Produk**: Tampilan GridView responsif yang menampilkan gambar produk, judul, harga dengan format Rupiah (Contoh: `Rp 8.500.000`), kategori, rating, serta pagination otomatis (*infinite scroll*).
 - **Pencarian & Filter**: Bar pencarian real-time berdasarkan query nama (`?search=`), filter horizontal kategori berbasis chip dinamis (`/categories`), serta pengurutan (*sorting*) berdasarkan termurah, termahal, atau produk terbaru (`?sort=price_asc|price_desc|newest`).
 - **Detail Produk**: Gambar resolusi tinggi, deskripsi detail, informasi sisa stok, rating rata-rata, daftar ulasan lengkap (`/reviews`), tombol "Tambah ke Keranjang", dan formulir pengiriman ulasan baru (bintang 1-5 + komentar teks) bagi user terautentikasi.
 
-### 3. Modul Keranjang Belanja & Fitur Self-Healing (Soal 3)
+### 3. Keranjang Belanja & Fitur Self-Healing
 - **Halaman Keranjang**: Menampilkan daftar item belanja aktif beserta gambar, nama produk, harga satuan, kuantitas, subtotal, dan Grand Total yang terhitung otomatis.
 - **Floating Card Summary**: Desain panel ringkasan belanja melayang (*Floating Card* di atas Bottom Navigation Bar) yang menyelesaikan masalah tumpang tindih elemen (*overlap*) secara premium.
 - **Robust API Parser**: Parsing terintegrasi untuk membaca detail produk dari respon API berbentuk objek tunggal (`product`) maupun jamak (`products`).
@@ -36,7 +36,7 @@ Aplikasi **BinaMart** ini mengonsumsi REST API Supabase + Express secara penuh d
   3. Jika masih ditolak, fallback terakhir ke `PATCH /cart/:id`.
 - **Empty State**: Ilustrasi interaktif jika keranjang kosong dengan tombol cepat untuk mulai berbelanja.
 
-### 4. Modul Checkout & Sukses Transaksi Premium (Soal 4)
+### 4. Checkout & Sukses Transaksi 
 - **Halaman Checkout**: Ringkasan lengkap belanjaan, input Alamat Pengiriman (wajib, minimal 10 karakter), input Catatan Tambahan (opsional), serta tombol konfirmasi pesanan dengan dialog peringatan sebelum checkout (`POST /orders`).
 - **Success Screen (Ticket Stub Design)**:
   * Dilengkapi dekorasi setengah lingkaran di bagian kanan dan kiri (*ticket cutout cuts*) memberi efek robekan tiket belanja fisik yang unik.
@@ -44,14 +44,14 @@ Aplikasi **BinaMart** ini mengonsumsi REST API Supabase + Express secara penuh d
   * Indikator centang hijau di dalam tumpukan lingkaran bercahaya (*glowing multi-layered check rings*).
   * Parsing tangguh untuk mengekstrak ID pesanan secara mendalam dari objek `data['order']['id']`.
 
-### 5. Modul Riwayat Pesanan dengan Visual Stepper (Soal 4)
+### 5. Riwayat Pesanan
 - **Riwayat Pesanan**: Menampilkan daftar pesanan lengkap dengan 8 karakter pertama UUID pesanan, tanggal transaksi, total harga yang ter-parsing otomatis dari field `total_amount` / `total_price` dari API.
 - **Visual Stepper & Kategori**:
   * Menampilkan deretan **Horizontal Filter Chips** ("Semua", "Menunggu", "Diproses", "Dikirim", "Selesai", "Batal") untuk memfilter transaksi.
   * Dilengkapi *Linear Progress Indicator* berwarna dinamis sesuai statusnya (Menunggu: Oranye 25%, Diproses: Biru 50%, Dikirim: Ungu 75%, Selesai: Hijau 100%, Batal: Garis Abu-Abu) langsung pada setiap kartu pesanan.
 - **Detail Pesanan**: Status pesanan, alamat, catatan opsional, tanggal, daftar tabel item yang dipesan beserta subtotal, serta grand total pembayaran.
 
-### 6. Modul Admin Panel (Soal 5 - Opsi A)
+### 6. Admin Panel
 - **Halaman Statistik**: Visualisasi kartu informasi total produk, pesanan masuk, total omset pendapatan (format Rupiah), total user terdaftar, dan rekapitulasi jumlah pesanan berdasarkan status.
 - **Produk Terlaris**: Ranked list 10 produk terlaris berdasarkan total kuantitas unit terjual.
 - **Manajemen Pesanan**: List semua transaksi order masuk, filter tab status pesanan, tombol pembaruan status, dan validasi transisi status (misalnya status *delivered* atau *cancelled* tidak dapat diubah lagi).
@@ -59,7 +59,6 @@ Aplikasi **BinaMart** ini mengonsumsi REST API Supabase + Express secara penuh d
 ---
 
 ## SCREENSHOT APLIKASI
-*(Sertakan minimal 5 screenshot halaman utama aplikasi Anda di bawah ini)*
 
 | 1. Splash & Login Screen | 2. Katalog & Filter Chip | 3. Detail Produk & Ulasan |
 | :---: | :---: | :---: |
@@ -84,7 +83,7 @@ Aplikasi **BinaMart** ini mengonsumsi REST API Supabase + Express secara penuh d
 ### Langkah Pemasangan
 1. **Clone Repository**:
    ```bash
-   git clone <URL_REPOSITORY_ANDA>
+   git clone https://github.com/arief-sys/tb-praktikum-mobile
    cd uas_pemrograman_mobile
    ```
 
