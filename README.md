@@ -5,9 +5,9 @@
 ---
 
 ### IDENTITAS MAHASISWA
-- **Nama Lengkap**: [Isi Nama Anda di Sini]
-- **NIM**: [Isi NIM Anda di Sini]
-- **Kelas**: [Isi Kelas Anda di Sini]
+- **Nama Lengkap**: Arief Prasetya Nugraha
+- **NIM**: 2306014
+- **Kelas**: A
 - **Tahun Akademik**: 2025/2026
 
 ---
