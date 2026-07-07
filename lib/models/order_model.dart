@@ -6,6 +6,7 @@ class OrderItemModel {
   final double price;
   final String productName;
   final String productImageUrl;
+  final String productDescription;
 
   OrderItemModel({
     required this.id,
@@ -15,6 +16,7 @@ class OrderItemModel {
     required this.price,
     required this.productName,
     required this.productImageUrl,
+    this.productDescription = '',
   });
 
   factory OrderItemModel.fromJson(Map<String, dynamic> json) {
@@ -23,16 +25,33 @@ class OrderItemModel {
       itemPrice = double.tryParse(json['price'].toString()) ?? 0.0;
     }
     
-    final productsJson = json['products'] ?? {};
+    final productsJson = json['product'] ?? json['products'] ?? {};
     
     return OrderItemModel(
       id: json['id'] ?? '',
       orderId: json['order_id'] ?? '',
-      productId: json['product_id'] ?? '',
+      productId: json['product_id'] ?? productsJson['id'] ?? '',
       quantity: json['quantity'] ?? 0,
       price: itemPrice,
-      productName: productsJson['name'] ?? '',
-      productImageUrl: productsJson['image_url'] ?? '',
+      productName: json['product_name'] ?? productsJson['name'] ?? '',
+      productImageUrl: json['product_image_url'] ?? productsJson['image_url'] ?? '',
+      productDescription: json['product_description'] ?? productsJson['description'] ?? '',
+    );
+  }
+
+  OrderItemModel copyWith({
+    String? productImageUrl,
+    String? productDescription,
+  }) {
+    return OrderItemModel(
+      id: id,
+      orderId: orderId,
+      productId: productId,
+      quantity: quantity,
+      price: price,
+      productName: productName,
+      productImageUrl: productImageUrl ?? this.productImageUrl,
+      productDescription: productDescription ?? this.productDescription,
     );
   }
 
@@ -69,7 +88,7 @@ class OrderModel {
       total = double.tryParse(totalVal.toString()) ?? 0.0;
     }
 
-    final itemsList = (json['items'] as List?)
+    final itemsList = ((json['order_items'] ?? json['items']) as List?)
             ?.map((item) => OrderItemModel.fromJson(item))
             .toList() ??
         [];
