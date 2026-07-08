@@ -4,7 +4,7 @@
 
 ---
 
-### IDENTITAS MAHASISWA
+### MAHASISWA
 - **Nama Lengkap**: Arief Prasetya Nugraha
 - **NIM**: 2306014
 - **Kelas**: A
