@@ -61,7 +61,7 @@ Aplikasi **BinaMart** ini mengonsumsi REST API Supabase + Express secara penuh d
 ## SCREENSHOT APLIKASI
 
 | 1. Splash & Login Screen | 2. Katalog & Filter Chip | 3. Detail Produk & Ulasan |
-| :---: | <img width="621" height="902" alt="Screenshot 2026-07-08 075219" src="https://github.com/user-attachments/assets/aa4e304a-61bb-41de-9fd9-f99d1df2a310" /> | :---: |
+| :---: | :---: | :---: |
 |  <img width="622" height="908" alt="Screenshot 2026-07-08 074943" src="https://github.com/user-attachments/assets/7c77b3c9-4d98-40ad-83fc-06cfb9c77c61" />
  |  |
 
