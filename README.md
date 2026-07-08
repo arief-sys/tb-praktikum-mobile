@@ -113,6 +113,7 @@ Untuk mengompilasi aplikasi menjadi file APK mandiri (release), jalankan perinta
 ```bash
 flutter build apk --release
 ```
+link aplikasi : https://drive.google.com/drive/folders/1idqcas54Y93D6fTU4bNSCZROtm3SNTPf?usp=sharing
 
 File APK hasil kompilasi akan berada di direktori:
 `build/app/outputs/flutter-apk/app-release.apk`
