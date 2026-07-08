@@ -68,7 +68,6 @@ Aplikasi **BinaMart** ini mengonsumsi REST API Supabase + Express secara penuh d
 | :---: | :---: | :---: |
 | <img src="https://github.com/user-attachments/assets/4339ecf5-8b7e-41e2-b9df-20b3602e2897" width="300"/> | <img src="https://github.com/user-attachments/assets/08555d6f-ba84-474f-a078-247ed419f055" width="300" /> | <img src="https://github.com/user-attachments/assets/207e0bb6-bc4d-4795-9531-50fb39629148" width="300" /> |
 
-*Catatan: Pastikan Anda menaruh file screenshot pada folder `release/screenshots/` sebelum melakukan git push.*
 
 ---
 
