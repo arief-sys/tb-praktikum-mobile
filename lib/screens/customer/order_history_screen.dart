@@ -7,6 +7,7 @@ import '../../utils/helpers.dart';
 import '../../widgets/status_badge.dart';
 import 'order_detail_screen.dart';
 
+/// Halaman Riwayat Transaksi Pesanan Customer dengan filter kategori status dan progress stepper visual.
 class OrderHistoryScreen extends StatefulWidget {
   const OrderHistoryScreen({super.key});
 
@@ -15,162 +16,151 @@ class OrderHistoryScreen extends StatefulWidget {
 }
 
 class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
-  final ScrollController _scrollController = ScrollController();
-  String? _selectedStatus; // null means 'Semua'
+  // Filter status aktif saat ini ("Semua" berarti menampilkan seluruh transaksi)
+  String _selectedFilter = 'Semua';
 
-  final List<Map<String, String?>> _statusTabs = [
-    {'label': 'Semua', 'value': null},
-    {'label': 'Menunggu', 'value': 'pending'},
-    {'label': 'Diproses', 'value': 'processing'},
-    {'label': 'Dikirim', 'value': 'shipped'},
-    {'label': 'Selesai', 'value': 'delivered'},
-    {'label': 'Batal', 'value': 'cancelled'},
+  // Daftar label kategori status untuk chip filter horizontal
+  final List<String> _filters = [
+    'Semua',
+    'Menunggu',
+    'Diproses',
+    'Dikirim',
+    'Selesai',
+    'Batal',
   ];
 
   @override
   void initState() {
     super.initState();
-    _scrollController.addListener(_onScroll);
+    // Memicu pengambilan data riwayat transaksi saat layar dibuka pertama kali
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<OrderProvider>(context, listen: false).fetchOrders(reset: true);
     });
   }
 
-  void _onScroll() {
-    final orderProvider = Provider.of<OrderProvider>(context, listen: false);
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200) {
-      orderProvider.fetchOrders();
-    }
-  }
-
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  // Get progress percentage for stepper line
-  double _getProgressValue(String status) {
-    switch (status.toLowerCase()) {
-      case 'pending':
-        return 0.25;
-      case 'processing':
-        return 0.50;
-      case 'shipped':
-        return 0.75;
-      case 'delivered':
-        return 1.0;
-      case 'cancelled':
+  /// Memetakan label filter lokal bahasa Indonesia ke status teknis database backend.
+  String? _mapFilterToStatus(String filter) {
+    switch (filter) {
+      case 'Menunggu':
+        return 'pending';
+      case 'Diproses':
+        return 'processing';
+      case 'Dikirim':
+        return 'shipped';
+      case 'Selesai':
+        return 'delivered';
+      case 'Batal':
+        return 'cancelled';
       default:
-        return 0.0;
-    }
-  }
-
-  // Get status color
-  Color _getStatusColor(String status) {
-    switch (status.toLowerCase()) {
-      case 'pending':
-        return Colors.orange;
-      case 'processing':
-        return Colors.blue;
-      case 'shipped':
-        return Colors.purple;
-      case 'delivered':
-        return Colors.green;
-      case 'cancelled':
-      default:
-        return Colors.red;
+        return null; // 'Semua' filter mengembalikan null (tanpa filter status)
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final primaryColor = Theme.of(context).primaryColor;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final primaryColor = theme.primaryColor;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Riwayat Pesanan', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Pesanan Saya', style: TextStyle(fontWeight: FontWeight.bold)),
       ),
       body: Consumer<OrderProvider>(
         builder: (context, provider, _) {
-          // Filter list locally based on selected tab status
-          final filteredOrders = _selectedStatus == null
-              ? provider.orders
-              : provider.orders.where((o) => o.status.toLowerCase() == _selectedStatus).toList();
+          // Menyaring list transaksi lokal berdasarkan filter status yang sedang dipilih
+          final filteredOrders = provider.orders.where((order) {
+            final targetStatus = _mapFilterToStatus(_selectedFilter);
+            if (targetStatus == null) return true;
+            return order.status.toLowerCase() == targetStatus;
+          }).toList();
 
           return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Tab Horizontal Filters
+              // 1. Bar Filter Kategori Horizontal (Chips Filter)
               SizedBox(
-                height: 48,
+                height: 54,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  itemCount: _statusTabs.length,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  itemCount: _filters.length,
                   itemBuilder: (context, index) {
-                    final tab = _statusTabs[index];
-                    final isSelected = _selectedStatus == tab['value'];
+                    final filterName = _filters[index];
+                    final isSelected = _selectedFilter == filterName;
+
                     return Padding(
-                      padding: const EdgeInsets.only(right: 8.0),
-                      child: ChoiceChip(
-                        label: Text(tab['label']!),
+                      padding: const EdgeInsets.only(right: 8),
+                      child: FilterChip(
+                        label: Text(
+                          filterName,
+                          style: TextStyle(
+                            color: isSelected 
+                                ? Colors.white 
+                                : (isDark ? Colors.grey[300] : Colors.black87),
+                            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                            fontSize: 12,
+                          ),
+                        ),
                         selected: isSelected,
                         onSelected: (selected) {
                           if (selected) {
                             setState(() {
-                              _selectedStatus = tab['value'];
+                              _selectedFilter = filterName;
                             });
                           }
                         },
-                        selectedColor: isDark ? themeColor(context) : primaryColor,
-                        labelStyle: TextStyle(
-                          color: isSelected ? Colors.white : null,
-                          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                          fontSize: 12.5,
-                        ),
+                        selectedColor: primaryColor,
+                        checkmarkColor: Colors.white,
+                        backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.grey[100],
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(20),
                           side: BorderSide(
-                            color: isSelected ? Colors.transparent : Colors.grey.withOpacity(0.15),
+                            color: isSelected 
+                                ? primaryColor 
+                                : (isDark ? Colors.white.withOpacity(0.08) : Colors.grey.withOpacity(0.12)),
                           ),
                         ),
+                        showCheckmark: false,
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
                       ),
                     );
                   },
                 ),
               ),
-              const SizedBox(height: 10),
 
-              // Orders List
+              // 2. Daftar Transaksi Pesanan (ListView)
               Expanded(
-                child: provider.isLoadingOrders && provider.orders.isEmpty
+                child: provider.isLoadingOrders
                     ? const Center(child: CircularProgressIndicator())
                     : filteredOrders.isEmpty
                         ? Center(
                             child: Padding(
-                              padding: const EdgeInsets.all(32.0),
+                              padding: const EdgeInsets.all(24.0),
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(28),
-                                    decoration: BoxDecoration(
-                                      color: isDark ? const Color(0xFF1E293B) : Colors.grey[100],
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: Icon(Icons.assignment_outlined, size: 64, color: Colors.grey[400]),
+                                  Icon(
+                                    Icons.receipt_long_outlined,
+                                    size: 64,
+                                    color: Colors.grey[400],
                                   ),
-                                  const SizedBox(height: 20),
-                                  const Text(
-                                    'Tidak Ada Pesanan',
-                                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                                  const SizedBox(height: 16),
+                                  Text(
+                                    'Tidak Ada Transaksi',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                      color: isDark ? Colors.white : Colors.black87,
+                                    ),
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
-                                    'Tidak ditemukan pesanan dengan kriteria status ini.',
+                                    _selectedFilter == 'Semua'
+                                        ? 'Anda belum pernah berbelanja di BinaMart.'
+                                        : 'Tidak ada transaksi dengan status "$_selectedFilter".',
+                                    style: TextStyle(color: Colors.grey[500], fontSize: 13),
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(fontSize: 13, color: Colors.grey[500], height: 1.45),
                                   ),
                                 ],
                               ),
@@ -179,27 +169,38 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                         : RefreshIndicator(
                             onRefresh: () => provider.fetchOrders(reset: true),
                             child: ListView.builder(
-                              controller: _scrollController,
-                              padding: const EdgeInsets.fromLTRB(16, 8, 16, 110), // Bottom padding to prevent cover by floating nav
-                              itemCount: filteredOrders.length + (provider.hasMore && _selectedStatus == null ? 1 : 0),
+                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                              itemCount: filteredOrders.length,
                               itemBuilder: (context, index) {
-                                if (index == filteredOrders.length) {
-                                  return const Center(
-                                    child: Padding(
-                                      padding: EdgeInsets.symmetric(vertical: 16.0),
-                                      child: SizedBox(
-                                        width: 24,
-                                        height: 24,
-                                        child: CircularProgressIndicator(strokeWidth: 2),
-                                      ),
-                                    ),
-                                  );
-                                }
-                                
                                 final order = filteredOrders[index];
-                                final progress = _getProgressValue(order.status);
-                                final progressColor = _getStatusColor(order.status);
-                                
+
+                                // Menghitung persentase progress stepper dan warna sesuai status pesanan saat ini
+                                double progress = 0.0;
+                                Color progressColor = Colors.orange;
+
+                                switch (order.status.toLowerCase()) {
+                                  case 'pending':
+                                    progress = 0.25;
+                                    progressColor = Colors.orange;
+                                    break;
+                                  case 'processing':
+                                    progress = 0.50;
+                                    progressColor = Colors.blue;
+                                    break;
+                                  case 'shipped':
+                                    progress = 0.75;
+                                    progressColor = Colors.purple;
+                                    break;
+                                  case 'delivered':
+                                    progress = 1.0;
+                                    progressColor = Colors.green;
+                                    break;
+                                  case 'cancelled':
+                                    progress = 1.0;
+                                    progressColor = Colors.redAccent;
+                                    break;
+                                }
+
                                 return Container(
                                   margin: const EdgeInsets.only(bottom: 14),
                                   decoration: BoxDecoration(
@@ -213,12 +214,13 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                       )
                                     ],
                                     border: Border.all(
-                                      color: isDark ? Colors.grey.withOpacity(0.1) : Colors.grey.withOpacity(0.08),
+                                      color: isDark ? Colors.white.withOpacity(0.08) : Colors.black.withOpacity(0.05),
                                     ),
                                   ),
                                   child: InkWell(
                                     borderRadius: BorderRadius.circular(20),
                                     onTap: () {
+                                      // Navigasi ke halaman detail pesanan tunggal saat kartu diketuk
                                       Navigator.push(
                                         context,
                                         MaterialPageRoute(
@@ -231,7 +233,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          // Top row: ID and Status
+                                          // Baris Atas: Kode Transaksi dan Lencana Status
                                           Row(
                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                             children: [
@@ -244,7 +246,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                           ),
                                           const SizedBox(height: 12),
                                           
-                                          // Mini Progress Bar inside the card (very unique!)
+                                          // Baris Linear Stepper Kemajuan Transaksi
                                           if (order.status.toLowerCase() != 'cancelled') ...[
                                             ClipRRect(
                                               borderRadius: BorderRadius.circular(10),
@@ -269,8 +271,10 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                             const SizedBox(height: 14),
                                           ],
 
+                                          // Penayangan Preview Produk Belanjaan (Lazy Loaded secara asinkron)
                                           _buildItemsPreview(context, provider, order, isDark),
 
+                                          // Baris Informasi Tanggal Transaksi
                                           Row(
                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                             children: [
@@ -286,6 +290,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                           ),
                                           const SizedBox(height: 8),
                                           
+                                          // Baris Informasi Total Nominal Pembayaran Belanja
                                           Row(
                                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                             children: [
@@ -305,6 +310,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                                           ),
                                           const SizedBox(height: 12),
                                           
+                                          // Baris Informasi Alamat Tujuan Pengiriman Barang
                                           Row(
                                             children: [
                                               const Icon(Icons.location_on_outlined, size: 14, color: Colors.grey),
@@ -337,16 +343,20 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
     );
   }
 
+  /// Membangun widget preview produk (nama, jumlah beli, gambar, dan deskripsi produk)
+  /// yang dimuat secara malas (lazy loading) ketika kartu dirender di layar.
   Widget _buildItemsPreview(BuildContext context, OrderProvider provider, OrderModel order, bool isDark) {
     final items = provider.getOrderItems(order.id);
     final isLoading = provider.isOrderItemsLoading(order.id);
 
+    // Memicu pencarian item produk asinkron ke API di latar belakang jika datanya belum di-cache
     if (items == null && !isLoading) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         provider.fetchItemsForOrder(order.id);
       });
     }
 
+    // Menampilkan indikator loading kecil jika data sedang diambil
     if (isLoading) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 8.0),
@@ -373,6 +383,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Thumbnail Gambar Produk pertama
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: CachedNetworkImage(
@@ -393,12 +404,14 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Nama Produk pertama + Kuantitas Beli
                   Text(
                     '${firstItem.productName} (${firstItem.quantity}x)',
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
+                  // Deskripsi Produk pertama (maksimal 1 baris miring)
                   if (firstItem.productDescription.isNotEmpty) ...[
                     const SizedBox(height: 2),
                     Text(
@@ -417,6 +430,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
             ),
           ],
         ),
+        // Keterangan penjelas jika ada produk tambahan lainnya di transaksi yang sama
         if (items.length > 1) ...[
           const SizedBox(height: 8),
           Text(

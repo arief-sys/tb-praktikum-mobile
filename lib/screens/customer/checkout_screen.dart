@@ -6,6 +6,8 @@ import '../../utils/helpers.dart';
 import '../../widgets/custom_button.dart';
 import 'success_screen.dart';
 
+/// Layar Checkout untuk mengisi data pengiriman dan menyelesaikan pesanan.
+/// Menampilkan ringkasan pesanan, total harga, form alamat pengiriman, dan catatan tambahan.
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
 
@@ -25,6 +27,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     super.dispose();
   }
 
+  /// Memproses pembuatan pesanan baru.
+  /// Melakukan konfirmasi via dialog, memanggil OrderProvider.placeOrder,
+  /// mengosongkan keranjang di state, dan mengarahkan ke halaman sukses jika berhasil.
   Future<void> _submitCheckout() async {
     if (!_formKey.currentState!.validate()) return;
 

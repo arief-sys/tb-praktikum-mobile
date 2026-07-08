@@ -7,6 +7,8 @@ import '../customer/main_layout.dart';
 import '../admin/admin_main_layout.dart';
 import 'register_screen.dart';
 
+/// Layar Login untuk autentikasi pengguna ke dalam sistem.
+/// Menyediakan form input email dan kata sandi dengan validasi lengkap.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -18,6 +20,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  // Status apakah password disembunyikan (di-obscure)
   bool _obscurePassword = true;
 
   @override
@@ -27,6 +30,9 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  /// Memproses pengiriman data form login.
+  /// Melakukan validasi email/password, memanggil AuthProvider.login,
+  /// dan mengarahkan ke dashboard yang sesuai (Admin atau Customer).
   Future<void> _submitLogin() async {
     if (!_formKey.currentState!.validate()) return;
 

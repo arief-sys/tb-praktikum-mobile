@@ -7,11 +7,17 @@ import '../utils/helpers.dart';
 import '../providers/cart_provider.dart';
 import '../screens/customer/product_detail_screen.dart';
 
+/// Widget untuk menampilkan kartu informasi produk secara ringkas.
+/// Menampilkan gambar produk, label sisa stok, rating, kategori, nama, harga,
+/// serta tombol cepat untuk menambahkan produk langsung ke keranjang.
 class ProductCard extends StatelessWidget {
+  /// Data produk yang akan ditampilkan.
   final ProductModel product;
 
   const ProductCard({super.key, required this.product});
 
+  /// Fungsi untuk menambahkan produk langsung ke keranjang belanja sebanyak 1 item.
+  /// Menampilkan snackbar pemberitahuan sukses atau error.
   Future<void> _instantAddToCart(BuildContext context) async {
     final cartProvider = Provider.of<CartProvider>(context, listen: false);
     try {
@@ -32,6 +38,7 @@ class ProductCard extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
 
     return GestureDetector(
+      // Navigasi ke halaman detail produk saat kartu ditekan
       onTap: () {
         Navigator.of(context).push(
           MaterialPageRoute(
@@ -61,11 +68,11 @@ class ProductCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Image + Stock Badge + Quick Action Add
+            // Bagian Atas: Gambar + Label Stok/Habis + Tombol Cepat Tambah Keranjang
             Expanded(
               child: Stack(
                 children: [
-                  // Image
+                  // Gambar Produk dengan cache network image dan efek shimmer saat loading
                   Hero(
                     tag: 'product-img-${product.id}',
                     child: CachedNetworkImage(
@@ -90,7 +97,7 @@ class ProductCard extends StatelessWidget {
                     ),
                   ),
                   
-                  // Gradient Overlay for readability of top/bottom details
+                  // Efek gradasi gelap tipis di bagian bawah/atas gambar untuk meningkatkan kontras teks/ikon
                   Positioned.fill(
                     child: DecoratedBox(
                       decoration: BoxDecoration(
@@ -106,7 +113,7 @@ class ProductCard extends StatelessWidget {
                     ),
                   ),
 
-                  // Stock/Status Badge
+                  // Label jika stok produk habis
                   if (product.stock == 0)
                     Positioned(
                       top: 10,
@@ -127,6 +134,7 @@ class ProductCard extends StatelessWidget {
                         ),
                       ),
                     )
+                  // Label peringatan jika stok produk menipis (sisa <= 5)
                   else if (product.stock <= 5)
                     Positioned(
                       top: 10,
@@ -148,7 +156,7 @@ class ProductCard extends StatelessWidget {
                       ),
                     ),
 
-                  // Add button overlay (glassmorphism look)
+                  // Tombol cepat tambahkan ke keranjang (hanya tampil jika stok masih ada)
                   if (product.stock > 0)
                     Positioned(
                       bottom: 8,
@@ -175,13 +183,13 @@ class ProductCard extends StatelessWidget {
               ),
             ),
             
-            // Text Details
+            // Bagian Bawah: Informasi Detail Produk (Kategori, Nama, Harga, Rating)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Category tag
+                  // Label Kategori Produk
                   Text(
                     product.category?.name.toUpperCase() ?? 'UMUM',
                     style: TextStyle(
@@ -195,7 +203,7 @@ class ProductCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   
-                  // Product Name
+                  // Nama Produk
                   Text(
                     product.name,
                     style: const TextStyle(
@@ -209,7 +217,7 @@ class ProductCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   
-                  // Pricing
+                  // Harga Produk dalam format Rupiah
                   Text(
                     AppHelpers.formatRupiah(product.price),
                     style: TextStyle(
@@ -220,7 +228,7 @@ class ProductCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   
-                  // Ratings row
+                  // Rata-rata Rating Bintang dan Total Ulasan
                   Row(
                     children: [
                       const Icon(

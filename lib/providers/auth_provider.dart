@@ -9,18 +9,28 @@ class AuthProvider extends ChangeNotifier {
   String? _token;
   bool _isLoading = false;
 
+  /// Mendapatkan data pengguna yang sedang login.
   UserModel? get currentUser => _currentUser;
+
+  /// Mendapatkan token akses JWT.
   String? get token => _token;
+
+  /// Status loading untuk aksi autentikasi.
   bool get isLoading => _isLoading;
+
+  /// Memeriksa apakah pengguna sudah terautentikasi (memiliki token).
   bool get isAuthenticated => _token != null && _token!.isNotEmpty;
 
   bool _isDarkMode = false;
+
+  /// Status apakah aplikasi menggunakan tema gelap.
   bool get isDarkMode => _isDarkMode;
 
   AuthProvider() {
     _loadPreferences();
   }
 
+  /// Memuat token, preferensi tema, dan profil pengguna dari penyimpanan lokal (SharedPreferences).
   Future<void> _loadPreferences() async {
     final prefs = await SharedPreferences.getInstance();
     _token = prefs.getString(AppConstants.keyToken);
@@ -47,6 +57,7 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Mengubah preferensi tema aplikasi (gelap/terang) dan menyimpannya secara lokal.
   Future<void> toggleTheme(bool value) async {
     _isDarkMode = value;
     final prefs = await SharedPreferences.getInstance();
@@ -54,6 +65,7 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Melakukan pendaftaran akun pengguna baru.
   Future<void> register(String fullName, String email, String password) async {
     _setLoading(true);
     try {
@@ -71,6 +83,7 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// Melakukan proses masuk/login pengguna ke dalam aplikasi.
   Future<void> login(String email, String password) async {
     _setLoading(true);
     try {
@@ -105,6 +118,7 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// Mengambil data profil terbaru pengguna dari API.
   Future<void> fetchProfile() async {
     _setLoading(true);
     try {
@@ -130,6 +144,7 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// Memperbarui data profil pengguna ke server dan menyimpan perubahan secara lokal.
   Future<void> updateProfile({required String fullName, required String phone, String? avatarUrl}) async {
     _setLoading(true);
     try {
@@ -161,6 +176,7 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// Melakukan logout, menghapus data sesi pengguna baik dari memori maupun penyimpanan lokal.
   Future<void> logout() async {
     _setLoading(true);
     try {
@@ -184,6 +200,7 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// Mengubah status loading dan memicu pembaruan UI.
   void _setLoading(bool value) {
     _isLoading = value;
     notifyListeners();

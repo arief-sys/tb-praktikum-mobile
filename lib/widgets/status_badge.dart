@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import '../utils/constants.dart';
 
+/// Widget untuk menampilkan label/lencana status transaksi atau pesanan.
+/// Menampilkan warna latar belakang dan teks yang dinamis sesuai status transaksi.
 class StatusBadge extends StatelessWidget {
+  /// Status transaksi dalam bahasa Inggris (misal: pending, processing, shipped, dll).
   final String status;
 
   const StatusBadge({super.key, required this.status});
 
+  /// Mengambil warna representasi untuk masing-masing status dari AppConstants.
   Color _getStatusColor() {
     switch (status.toLowerCase()) {
       case 'pending':
@@ -23,6 +27,7 @@ class StatusBadge extends StatelessWidget {
     }
   }
 
+  /// Menerjemahkan status pesanan berbahasa Inggris ke teks bahasa Indonesia yang lebih mudah dimengerti.
   String _getStatusText() {
     switch (status.toLowerCase()) {
       case 'pending':
@@ -46,7 +51,7 @@ class StatusBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.12),
+        color: color.withOpacity(0.12), // Latar belakang transparan tipis
         borderRadius: BorderRadius.circular(30),
         border: Border.all(color: color.withOpacity(0.3), width: 1),
       ),

@@ -3,8 +3,15 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import '../models/review_model.dart';
 import '../utils/helpers.dart';
 
+/// Widget untuk menampilkan ulasan/ulasan produk dari pengguna.
+/// Menampilkan informasi penilai (nama dan avatar), tanggal ulasan dibuat,
+/// rating bintang, teks ulasan, serta tombol hapus ulasan opsional.
 class ReviewCard extends StatelessWidget {
+  /// Data ulasan yang akan ditampilkan.
   final ReviewModel review;
+
+  /// Callback opsional yang dipanggil ketika tombol hapus ditekan.
+  /// Jika bernilai null, tombol hapus ulasan tidak akan ditampilkan.
   final VoidCallback? onDelete;
 
   const ReviewCard({
@@ -29,6 +36,7 @@ class ReviewCard extends StatelessWidget {
           children: [
             Row(
               children: [
+                // Avatar Penilai (Menggunakan gambar dari URL atau inisial nama jika URL kosong)
                 CircleAvatar(
                   radius: 18,
                   backgroundColor: Theme.of(context).primaryColor.withOpacity(0.1),
@@ -49,6 +57,7 @@ class ReviewCard extends StatelessWidget {
                       : null,
                 ),
                 const SizedBox(width: 10),
+                // Informasi Penilai (Nama dan Tanggal Ulasan)
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,6 +81,7 @@ class ReviewCard extends StatelessWidget {
                     ],
                   ),
                 ),
+                // Indikator Rating Bintang
                 RatingBarIndicator(
                   rating: review.rating.toDouble(),
                   itemBuilder: (context, index) => const Icon(
@@ -82,6 +92,7 @@ class ReviewCard extends StatelessWidget {
                   itemSize: 14.0,
                   direction: Axis.horizontal,
                 ),
+                // Tombol Hapus Ulasan (Hanya muncul jika onDelete tidak null)
                 if (onDelete != null)
                   IconButton(
                     icon: const Icon(Icons.delete_outline, color: Colors.redAccent, size: 18),
@@ -91,6 +102,7 @@ class ReviewCard extends StatelessWidget {
                   ),
               ],
             ),
+            // Teks Komentar/Ulasan (Hanya muncul jika komentar tidak kosong)
             if (review.comment.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(

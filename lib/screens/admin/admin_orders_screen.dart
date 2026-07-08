@@ -4,6 +4,8 @@ import '../../providers/admin_provider.dart';
 import '../../utils/helpers.dart';
 import '../../widgets/status_badge.dart';
 
+/// Layar untuk mengelola transaksi pesanan oleh Admin.
+/// Admin dapat menyaring pesanan berdasarkan status dan mengubah status transaksi.
 class AdminOrdersScreen extends StatefulWidget {
   const AdminOrdersScreen({super.key});
 
@@ -14,6 +16,7 @@ class AdminOrdersScreen extends StatefulWidget {
 class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
   final ScrollController _scrollController = ScrollController();
 
+  // Daftar status penyaringan pesanan beserta labelnya
   final List<Map<String, String?>> _statusFilters = [
     {'label': 'Semua', 'value': null},
     {'label': 'Pending', 'value': 'pending'},
@@ -26,12 +29,15 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
   @override
   void initState() {
     super.initState();
+    // Menambahkan listener scroll untuk deteksi infinite scroll (load more)
     _scrollController.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Mengambil daftar pesanan admin pertama kali
       Provider.of<AdminProvider>(context, listen: false).fetchAdminOrders(reset: true);
     });
   }
 
+  /// Memproses aksi scroll untuk load more pesanan jika pengguna mendekati akhir daftar.
   void _onScroll() {
     final adminProvider = Provider.of<AdminProvider>(context, listen: false);
     if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200) {
@@ -45,6 +51,8 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
     super.dispose();
   }
 
+  /// Menampilkan dialog pilihan transisi status baru untuk pesanan tertentu.
+  /// Membatasi opsi transisi status berdasarkan logika bisnis alur transaksi.
   void _showChangeStatusDialog(String orderId, String currentStatus) {
     final adminProvider = Provider.of<AdminProvider>(context, listen: false);
     

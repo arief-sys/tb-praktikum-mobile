@@ -5,6 +5,7 @@ import 'auth/login_screen.dart';
 import 'customer/main_layout.dart';
 import 'admin/admin_main_layout.dart';
 
+/// Layar SplashScreen untuk inisialisasi aplikasi, animasi pembuka, dan verifikasi status login.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -19,6 +20,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   @override
   void initState() {
     super.initState();
+    // Menginisialisasi controller animasi fade dan scale untuk logo
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1500),
@@ -26,9 +28,13 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
     _controller.forward();
     
+    // Memulai proses pengecekan status autentikasi/login
     _checkAuthentication();
   }
 
+  /// Mengecek apakah pengguna memiliki token yang valid di penyimpanan lokal.
+  /// Jika ya, data profil akan diambil dan pengguna diarahkan ke layout sesuai perannya (Admin/Customer).
+  /// Jika tidak, pengguna diarahkan ke LoginScreen.
   Future<void> _checkAuthentication() async {
     await Future.delayed(const Duration(milliseconds: 2000));
     if (!mounted) return;
@@ -42,22 +48,26 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
         
         final user = authProvider.currentUser;
         if (user != null && user.roleName.toLowerCase() == 'admin') {
+          // Navigasi ke Halaman Utama Admin
           Navigator.of(context).pushReplacement(
             MaterialPageRoute(builder: (context) => const AdminMainLayout()),
           );
         } else {
+          // Navigasi ke Halaman Utama Customer/Pelanggan
           Navigator.of(context).pushReplacement(
             MaterialPageRoute(builder: (context) => const MainLayout()),
           );
         }
       } catch (_) {
         if (mounted) {
+          // Jika terjadi error (misalnya token kedaluwarsa), arahkan kembali ke Login
           Navigator.of(context).pushReplacement(
             MaterialPageRoute(builder: (context) => const LoginScreen()),
           );
         }
       }
     } else {
+      // Jika belum login, arahkan ke LoginScreen
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (context) => const LoginScreen()),
       );

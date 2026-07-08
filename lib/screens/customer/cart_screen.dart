@@ -7,6 +7,9 @@ import '../../widgets/custom_button.dart';
 import 'checkout_screen.dart';
 import 'main_layout.dart';
 
+/// Layar Keranjang Belanja untuk menampilkan daftar item belanjaan pelanggan.
+/// Pelanggan dapat mengubah jumlah kuantitas produk, menghapus item, mengosongkan keranjang,
+/// dan melanjutkan proses ke layar Checkout.
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
 
@@ -19,10 +22,12 @@ class _CartScreenState extends State<CartScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Mengambil data keranjang belanja saat layar pertama kali dibuka
       Provider.of<CartProvider>(context, listen: false).fetchCart();
     });
   }
 
+  /// Memperbarui jumlah kuantitas item dalam keranjang belanja.
   Future<void> _updateQty(String id, int currentQty, int delta) async {
     final cartProvider = Provider.of<CartProvider>(context, listen: false);
     final targetQty = currentQty + delta;
@@ -33,6 +38,7 @@ class _CartScreenState extends State<CartScreen> {
     }
   }
 
+  /// Menghapus item tertentu dari keranjang belanja setelah konfirmasi pengguna.
   Future<void> _deleteItem(String id) async {
     final cartProvider = Provider.of<CartProvider>(context, listen: false);
     final confirm = await AppHelpers.showConfirmationDialog(
@@ -51,6 +57,7 @@ class _CartScreenState extends State<CartScreen> {
     }
   }
 
+  /// Mengosongkan seluruh isi keranjang belanja setelah konfirmasi pengguna.
   Future<void> _clearCart() async {
     final cartProvider = Provider.of<CartProvider>(context, listen: false);
     final confirm = await AppHelpers.showConfirmationDialog(

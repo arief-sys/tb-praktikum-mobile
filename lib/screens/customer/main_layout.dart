@@ -7,6 +7,8 @@ import 'cart_screen.dart';
 import 'order_history_screen.dart';
 import 'profile_screen.dart';
 
+/// Layout Utama untuk Pelanggan (MainLayout) yang mengelola navigasi bawah (bottom navigation).
+/// Menyediakan tab halaman Beranda, Keranjang, Pesanan, dan Profil.
 class MainLayout extends StatefulWidget {
   final int initialTab;
   const MainLayout({super.key, this.initialTab = 0});
@@ -16,8 +18,10 @@ class MainLayout extends StatefulWidget {
 }
 
 class _MainLayoutState extends State<MainLayout> {
+  // Indeks tab navigasi yang sedang aktif
   late int _currentIndex;
 
+  // Daftar halaman/layar untuk setiap tab navigasi
   final List<Widget> _screens = [
     const HomeScreen(),
     const CartScreen(),
@@ -30,6 +34,7 @@ class _MainLayoutState extends State<MainLayout> {
     super.initState();
     _currentIndex = widget.initialTab;
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Mengambil data keranjang belanja saat layout diinisialisasi
       Provider.of<CartProvider>(context, listen: false).fetchCart();
     });
   }

@@ -9,6 +9,8 @@ import '../../utils/helpers.dart';
 import '../../widgets/review_card.dart';
 import '../../widgets/custom_button.dart';
 
+/// Layar Detail Produk untuk menampilkan informasi terperinci produk,
+/// ulasan pelanggan, opsi tambah ulasan baru, dan tombol aksi "Masukkan ke Keranjang".
 class ProductDetailScreen extends StatefulWidget {
   final String productId;
 
@@ -20,12 +22,14 @@ class ProductDetailScreen extends StatefulWidget {
 
 class _ProductDetailScreenState extends State<ProductDetailScreen> {
   final _commentController = TextEditingController();
+  // Rating bawaan saat pengguna ingin menulis ulasan baru
   int _userRating = 5;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Mengambil data detail produk berdasarkan ID saat layar pertama kali dibuka
       Provider.of<ProductProvider>(context, listen: false).fetchProductDetail(widget.productId);
     });
   }
@@ -36,6 +40,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     super.dispose();
   }
 
+  /// Memproses pengiriman ulasan produk baru oleh pelanggan terautentikasi.
   Future<void> _submitReview() async {
     final productProvider = Provider.of<ProductProvider>(context, listen: false);
     
@@ -62,6 +67,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     }
   }
 
+  /// Menambahkan produk yang sedang dilihat ke keranjang belanja pelanggan.
   Future<void> _addToCart() async {
     final cartProvider = Provider.of<CartProvider>(context, listen: false);
     final productProvider = Provider.of<ProductProvider>(context, listen: false);

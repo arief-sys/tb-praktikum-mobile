@@ -1,3 +1,4 @@
+/// Model data untuk kategori produk (misal: Elektronik, Pakaian, Makanan).
 class CategoryModel {
   final String id;
   final String name;
@@ -15,6 +16,7 @@ class CategoryModel {
     required this.createdAt,
   });
 
+  /// Membuat instance [CategoryModel] dari data JSON (Map).
   factory CategoryModel.fromJson(Map<String, dynamic> json) {
     return CategoryModel(
       id: json['id'] ?? '',
@@ -26,6 +28,7 @@ class CategoryModel {
     );
   }
 
+  /// Mengonversi instance [CategoryModel] ke dalam format Map JSON.
   Map<String, dynamic> toJson() {
     return {
       'id': id,

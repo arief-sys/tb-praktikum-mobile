@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'main_layout.dart';
 
+/// Halaman Sukses Transaksi (Checkout Success) yang menampilkan struk tiket belanja fisik unik.
 class SuccessScreen extends StatelessWidget {
-  final String orderId;
+  final String orderId;                      // ID transaksi pesanan (UUID) yang berhasil dibuat
 
   const SuccessScreen({super.key, required this.orderId});
 
+  /// Mengambil 8 karakter pertama ID transaksi untuk tampilan struk
   String get shortId {
     if (orderId.length >= 8) {
       return orderId.substring(0, 8).toUpperCase();
@@ -14,6 +16,7 @@ class SuccessScreen extends StatelessWidget {
     return orderId.toUpperCase();
   }
 
+  /// Fungsi untuk menyalin ID pesanan (UUID penuh) ke papan klip (clipboard) perangkat pengguna.
   void _copyToClipboard(BuildContext context) {
     Clipboard.setData(ClipboardData(text: orderId));
     ScaffoldMessenger.of(context).showSnackBar(
@@ -56,11 +59,11 @@ class SuccessScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Celebration custom graphics - dynamic stars
+                // 1. Grafik Animasi Ceklis Bersinar (Multi-layered Check Rings)
                 Stack(
                   alignment: Alignment.center,
                   children: [
-                    // Glowing background circle
+                    // Lingkaran luar glowing berbayang
                     Container(
                       width: 140,
                       height: 140,
@@ -76,7 +79,7 @@ class SuccessScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    // Outer dotted circular frame
+                    // Ring lingkaran garis putus-putus
                     Container(
                       width: 120,
                       height: 120,
@@ -89,7 +92,7 @@ class SuccessScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // Core verified checkmark
+                    // Pusat ikon centang hijau bulat
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: const BoxDecoration(
@@ -98,192 +101,253 @@ class SuccessScreen extends StatelessWidget {
                       ),
                       child: const Icon(
                         Icons.check_rounded,
-                        size: 60,
                         color: Colors.white,
+                        size: 48,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 36),
+                const SizedBox(height: 28),
                 
+                // Judul & Sub-judul Sukses
                 const Text(
-                  'Pesanan Berhasil Dibuat!',
+                  'Pembayaran Berhasil!',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 28,
+                    fontSize: 22,
                     fontWeight: FontWeight.w900,
-                    letterSpacing: -0.5,
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
                 Text(
-                  'Terima kasih telah berbelanja. Pesanan Anda telah tersimpan di sistem kami dan akan segera diproses oleh admin.',
+                  'Pesanan Anda telah diterima oleh sistem BinaMart dan akan segera diproses oleh kurir kami.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 14,
-                    color: isDark ? Colors.grey[400] : Colors.grey[600],
+                    fontSize: 13,
+                    color: Colors.grey[500],
                     height: 1.5,
                   ),
                 ),
                 const SizedBox(height: 36),
-                
-                // Detailed card showing order id (Redesigned as unique Ticket Stub Card!)
-                Container(
-                  decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF1E293B) : Colors.grey[50],
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(
-                      color: isDark ? Colors.white.withOpacity(0.06) : Colors.black.withOpacity(0.05),
-                      width: 1.5,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(isDark ? 0.2 : 0.03),
-                        blurRadius: 16,
-                        offset: const Offset(0, 4),
-                      )
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(24),
-                    child: Stack(
-                      children: [
-                        // Left & Right semi-circular ticket cutouts (very unique!)
-                        Positioned(
-                          left: -10,
-                          top: 45,
-                          child: Container(
-                            width: 20,
-                            height: 20,
-                            decoration: BoxDecoration(
-                              color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
-                              shape: BoxShape.circle,
+
+                // 2. Desain Tiket Belanja Fisik Unik (Ticket Stub Card)
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    // Tubuh Kartu Utama Tiket
+                    Container(
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(
+                        color: isDark ? const Color(0xFF1E293B) : Colors.white,
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(
+                          color: isDark ? Colors.white.withOpacity(0.08) : Colors.black.withOpacity(0.05),
+                          width: 1.5,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(isDark ? 0.25 : 0.04),
+                            blurRadius: 20,
+                            offset: const Offset(0, 10),
+                          )
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            'KODE TRANSAKSI',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w900,
+                              color: Colors.grey[400],
+                              letterSpacing: 1.5,
                             ),
                           ),
-                        ),
-                        Positioned(
-                          right: -10,
-                          top: 45,
-                          child: Container(
-                            width: 20,
-                            height: 20,
+                          const SizedBox(height: 12),
+                          
+                          // Tampilan ID Transaksi + Tombol Salin Cepat
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                             decoration: BoxDecoration(
-                              color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
-                              shape: BoxShape.circle,
+                              color: isDark 
+                                  ? Colors.black.withOpacity(0.2) 
+                                  : const Color(0xFFF1F5F9),
+                              borderRadius: BorderRadius.circular(16),
                             ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(20.0),
-                          child: Column(
-                            children: [
-                              Text(
-                                'KODE TRANSAKSI',
-                                style: TextStyle(
-                                  color: Colors.grey[500],
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 11,
-                                  letterSpacing: 1.5,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    '#$shortId',
-                                    style: TextStyle(
-                                      color: theme.primaryColor,
-                                      fontWeight: FontWeight.w900,
-                                      fontSize: 22,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(Icons.receipt_rounded, color: theme.primaryColor, size: 18),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    orderId,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 12,
                                       letterSpacing: 0.5,
                                     ),
+                                    textAlign: TextAlign.center,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                  const SizedBox(width: 8),
-                                  IconButton(
-                                    icon: Icon(Icons.copy_rounded, color: theme.primaryColor, size: 20),
-                                    onPressed: () => _copyToClipboard(context),
-                                    tooltip: 'Salin Kode Transaksi',
-                                    constraints: const BoxConstraints(),
-                                    padding: EdgeInsets.zero,
-                                  ),
-                                ],
-                              ),
-                              
-                              // Divider stub line
-                              Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 14.0),
-                                child: Row(
-                                  children: List.generate(
-                                    30,
-                                    (index) => Expanded(
-                                      child: Container(
-                                        color: index % 2 == 0
-                                            ? Colors.transparent
-                                            : Colors.grey.withOpacity(0.3),
-                                        height: 1.5,
-                                      ),
+                                ),
+                                const SizedBox(width: 8),
+                                // Tombol aksi salin kode
+                                GestureDetector(
+                                  onTap: () => _copyToClipboard(context),
+                                  child: Container(
+                                    padding: const EdgeInsets.all(6),
+                                    decoration: BoxDecoration(
+                                      color: theme.primaryColor.withOpacity(0.1),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(
+                                      Icons.copy_rounded,
+                                      color: theme.primaryColor,
+                                      size: 14,
                                     ),
                                   ),
                                 ),
-                              ),
-                              
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                          
+                          // Pemisah Garis Putus-Putus Kustom (Dashed Line)
+                          CustomPaint(
+                            size: const Size(double.infinity, 1),
+                            painter: DashedLinePainter(
+                              color: isDark 
+                                  ? Colors.grey.withOpacity(0.25) 
+                                  : Colors.grey.withOpacity(0.3),
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                          
+                          // Informasi Waktu Belanja Struk
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
                               Text(
-                                'Simpan kode transaksi ini untuk melacak status pesanan Anda.',
-                                textAlign: TextAlign.center,
+                                'Metode Pembayaran',
+                                style: TextStyle(color: Colors.grey[500], fontSize: 12),
+                              ),
+                              const Text(
+                                'Saldo / Tunai',
+                                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Status Verifikasi',
+                                style: TextStyle(color: Colors.grey[500], fontSize: 12),
+                              ),
+                              const Text(
+                                'Terverifikasi Otomatis',
                                 style: TextStyle(
-                                  color: Colors.grey[500],
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w500,
+                                  color: Colors.green,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 12,
                                 ),
                               ),
                             ],
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
+                    
+                    // Lubang Tiket Kiri (Cutout Left)
+                    Positioned(
+                      left: -9,
+                      top: 106,
+                      child: Container(
+                        width: 18,
+                        height: 18,
+                        decoration: BoxDecoration(
+                          color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: isDark ? Colors.white.withOpacity(0.08) : Colors.black.withOpacity(0.05),
+                            width: 1.5,
+                          ),
+                        ),
+                      ),
+                    ),
+                    
+                    // Lubang Tiket Kanan (Cutout Right)
+                    Positioned(
+                      right: -9,
+                      top: 106,
+                      child: Container(
+                        width: 18,
+                        height: 18,
+                        decoration: BoxDecoration(
+                          color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: isDark ? Colors.white.withOpacity(0.08) : Colors.black.withOpacity(0.05),
+                            width: 1.5,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 48),
 
-                // Primary Button
+                // 3. Tombol Navigasi Utama ke Riwayat Pesanan
                 ElevatedButton(
                   onPressed: () {
-                    Navigator.pushAndRemoveUntil(
-                      context,
+                    // Masuk ke halaman utama (MainLayout) tab ke-2 (Riwayat Pesanan) dan hapus history stack
+                    Navigator.of(context).pushAndRemoveUntil(
                       MaterialPageRoute(builder: (context) => const MainLayout(initialTab: 2)),
                       (route) => false,
                     );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: theme.primaryColor,
+                    foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                    elevation: 2,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    elevation: 4,
+                    shadowColor: theme.primaryColor.withOpacity(0.2),
                   ),
                   child: const Text(
-                    'Pantau Status Pesanan',
-                    style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15),
+                    'Lihat Riwayat Pesanan',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
 
-                // Secondary Text Button
-                TextButton(
+                // Tombol Navigasi Sekunder (Kembali ke Beranda)
+                OutlinedButton(
                   onPressed: () {
-                    Navigator.pushAndRemoveUntil(
-                      context,
+                    // Kembali ke halaman utama (MainLayout) dan hapus seluruh history stack
+                    Navigator.of(context).pushAndRemoveUntil(
                       MaterialPageRoute(builder: (context) => const MainLayout(initialTab: 0)),
                       (route) => false,
                     );
                   },
-                  child: Text(
-                    'Kembali ke Halaman Utama',
-                    style: TextStyle(
-                      color: theme.primaryColor,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: theme.primaryColor,
+                    side: BorderSide(color: theme.primaryColor, width: 1.5),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
                     ),
+                  ),
+                  child: const Text(
+                    'Kembali ke Beranda',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                   ),
                 ),
               ],
@@ -293,4 +357,32 @@ class SuccessScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Gambar garis putus-putus pembatas tiket kustom struk belanja.
+class DashedLinePainter extends CustomPainter {
+  final Color color;
+
+  DashedLinePainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1.5
+      ..style = PaintingStyle.stroke;
+
+    const dashWidth = 6.0;
+    const dashSpace = 4.0;
+    double startX = 0;
+
+    // Menggambar baris garis putus-putus secara horisontal di sepanjang lebar kartu
+    while (startX < size.width) {
+      canvas.drawLine(Offset(startX, 0), Offset(startX + dashWidth, 0), paint);
+      startX += dashWidth + dashSpace;
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

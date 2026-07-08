@@ -7,14 +7,25 @@ class CartProvider extends ChangeNotifier {
   bool _isLoading = false;
   bool _isActionLoading = false;
 
+  /// Data keranjang belanja saat ini.
   CartModel? get cart => _cart;
+
+  /// Status loading saat memuat data keranjang.
   bool get isLoading => _isLoading;
+
+  /// Status loading untuk aksi pada keranjang (tambah, update, hapus).
   bool get isActionLoading => _isActionLoading;
 
+  /// Total item (kuantitas) unik dalam keranjang.
   int get totalItems => _cart?.totalItems ?? 0;
+
+  /// Total harga belanjaan dalam keranjang.
   double get grandTotal => _cart?.grandTotal ?? 0.0;
+
+  /// Daftar item belanjaan yang ada di dalam keranjang.
   List<CartItemModel> get items => _cart?.items ?? [];
 
+  /// Mengambil data keranjang belanja milik pengguna dari API.
   Future<void> fetchCart() async {
     _isLoading = true;
     notifyListeners();
@@ -29,6 +40,7 @@ class CartProvider extends ChangeNotifier {
     }
   }
 
+  /// Menambahkan produk ke dalam keranjang belanja.
   Future<void> addToCart(String productId, {int quantity = 1}) async {
     _isActionLoading = true;
     notifyListeners();
@@ -48,55 +60,29 @@ class CartProvider extends ChangeNotifier {
     }
   }
 
+  /// Memperbarui jumlah (kuantitas) item yang ada di dalam keranjang.
   Future<void> updateQuantity(String cartItemId, int quantity) async {
     if (quantity <= 0) {
       await deleteItem(cartItemId);
       return;
     }
     
-    String? productId;
-    if (_cart != null) {
-      for (var item in _cart!.items) {
-        if (item.id == cartItemId) {
-          productId = item.productId;
-          break;
-        }
-      }
-    }
-    
     _isActionLoading = true;
     notifyListeners();
     try {
-      // 1. Try PUT /cart with body containing product_id
-      final body = {
-        if (productId != null) 'product_id': productId,
-        'cart_item_id': cartItemId,
-        'quantity': quantity,
-      };
-      await ApiService.instance.put('/cart', body: body);
+      // Secara langsung memanggil endpoint resmi PUT /cart/{id} untuk memperbarui kuantitas
+      final body = {'quantity': quantity};
+      await ApiService.instance.put('/cart/$cartItemId', body: body);
       await fetchCart();
     } catch (e) {
-      // 2. Fallback: Try PUT /cart/$cartItemId
-      try {
-        final body = {'quantity': quantity};
-        await ApiService.instance.put('/cart/$cartItemId', body: body);
-        await fetchCart();
-      } catch (e2) {
-        // 3. Fallback: Try PATCH /cart/$cartItemId
-        try {
-          final body = {'quantity': quantity};
-          await ApiService.instance.patch('/cart/$cartItemId', body: body);
-          await fetchCart();
-        } catch (e3) {
-          rethrow;
-        }
-      }
+      rethrow;
     } finally {
       _isActionLoading = false;
       notifyListeners();
     }
   }
 
+  /// Menghapus item tertentu dari keranjang belanja.
   Future<void> deleteItem(String cartItemId) async {
     _isActionLoading = true;
     notifyListeners();
@@ -111,6 +97,7 @@ class CartProvider extends ChangeNotifier {
     }
   }
 
+  /// Mengosongkan semua item yang ada di dalam keranjang belanja.
   Future<void> clearCart() async {
     _isActionLoading = true;
     notifyListeners();

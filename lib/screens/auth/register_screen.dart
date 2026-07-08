@@ -4,6 +4,8 @@ import '../../providers/auth_provider.dart';
 import '../../utils/helpers.dart';
 import '../../widgets/custom_button.dart';
 
+/// Layar Register/Pendaftaran untuk membuat akun pengguna baru.
+/// Menyediakan input nama lengkap, email, dan password beserta validasinya.
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
@@ -16,6 +18,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  // Status apakah password disembunyikan
   bool _obscurePassword = true;
 
   @override
@@ -26,6 +29,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
+  /// Memproses pengiriman data form registrasi.
+  /// Memanggil AuthProvider.register dan kembali ke layar login jika berhasil.
   Future<void> _submitRegister() async {
     if (!_formKey.currentState!.validate()) return;
 

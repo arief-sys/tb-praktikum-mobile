@@ -1,5 +1,8 @@
 import 'category_model.dart';
 
+/// Model data utama untuk produk e-commerce.
+/// Menyimpan data lengkap produk seperti id, nama, slug, deskripsi, harga, stok,
+/// kategori terkait, rating ulasan, dan informasi waktu pembuatan/pembaruan.
 class ProductModel {
   final String id;
   final String name;
@@ -12,9 +15,9 @@ class ProductModel {
   final bool isActive;
   final String createdAt;
   final String updatedAt;
-  final CategoryModel? category;
-  final double averageRating;
-  final int totalReviews;
+  final CategoryModel? category; // Model kategori opsional yang melekat pada produk
+  final double averageRating; // Rata-rata rating bintang dari ulasan produk
+  final int totalReviews; // Total jumlah ulasan yang diterima produk
 
   ProductModel({
     required this.id,
@@ -33,6 +36,8 @@ class ProductModel {
     required this.totalReviews,
   });
 
+  /// Membuat instance [ProductModel] dari data JSON (Map).
+  /// Menangani parsing tipe data numerik (double/int) dari API secara aman.
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     CategoryModel? cat;
     if (json['categories'] != null) {
@@ -67,6 +72,7 @@ class ProductModel {
     );
   }
 
+  /// Mengonversi instance [ProductModel] ke dalam format Map JSON untuk payload API.
   Map<String, dynamic> toJson() {
     return {
       'id': id,

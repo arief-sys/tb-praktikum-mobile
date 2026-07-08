@@ -24,22 +24,46 @@ class ProductProvider extends ChangeNotifier {
   String? _selectedCategoryId;
   String _selectedSort = 'newest';
 
+  /// Daftar semua produk yang berhasil dimuat.
   List<ProductModel> get products => _products;
+
+  /// Daftar semua kategori produk.
   List<CategoryModel> get categories => _categories;
+
+  /// Produk yang sedang dipilih (untuk detail produk).
   ProductModel? get selectedProduct => _selectedProduct;
+
+  /// Ulasan/review untuk produk yang sedang dipilih.
   List<ReviewModel> get productReviews => _productReviews;
   
+  /// Status loading saat pertama kali memuat daftar produk.
   bool get isLoadingProducts => _isLoadingProducts;
+
+  /// Status loading saat memuat halaman produk berikutnya (load more/infinite scroll).
   bool get isLoadingMore => _isLoadingMore;
+
+  /// Status loading saat mengambil data kategori.
   bool get isLoadingCategories => _isLoadingCategories;
+
+  /// Status loading saat mengambil detail produk.
   bool get isLoadingDetail => _isLoadingDetail;
+
+  /// Status loading ketika pengguna sedang mengirim ulasan baru.
   bool get isSubmittingReview => _isSubmittingReview;
+
+  /// Status apakah masih ada produk di halaman berikutnya untuk dimuat.
   bool get hasMore => _hasMore;
 
+  /// Kata kunci pencarian produk saat ini.
   String get searchQuery => _searchQuery;
+
+  /// ID kategori produk yang sedang dipilih untuk filter.
   String? get selectedCategoryId => _selectedCategoryId;
+
+  /// Opsi pengurutan produk yang sedang aktif (misalnya: newest, price_asc, price_desc).
   String get selectedSort => _selectedSort;
 
+  /// Mengambil daftar kategori produk dari API.
   Future<void> fetchCategories() async {
     _isLoadingCategories = true;
     notifyListeners();
@@ -54,21 +78,26 @@ class ProductProvider extends ChangeNotifier {
     }
   }
 
+  /// Memperbarui kata kunci pencarian dan memuat ulang produk dari awal.
   void updateSearchQuery(String query) {
     _searchQuery = query;
     fetchProducts(reset: true);
   }
 
+  /// Memilih kategori untuk memfilter produk dan memuat ulang produk dari awal.
   void selectCategory(String? categoryId) {
     _selectedCategoryId = categoryId;
     fetchProducts(reset: true);
   }
 
+  /// Memilih opsi pengurutan produk dan memuat ulang produk dari awal.
   void selectSort(String sortOption) {
     _selectedSort = sortOption;
     fetchProducts(reset: true);
   }
 
+  /// Mengambil daftar produk dari API dengan filter, pencarian, dan paginasi.
+  /// [reset] digunakan untuk mengosongkan daftar produk dan memulai dari halaman 1 kembali.
   Future<void> fetchProducts({bool reset = false}) async {
     if (reset) {
       _currentPage = 1;
@@ -120,6 +149,7 @@ class ProductProvider extends ChangeNotifier {
     }
   }
 
+  /// Mengambil data detail produk berdasarkan ID beserta ulasannya.
   Future<void> fetchProductDetail(String id) async {
     _isLoadingDetail = true;
     _selectedProduct = null;
@@ -138,6 +168,7 @@ class ProductProvider extends ChangeNotifier {
     }
   }
 
+  /// Mengambil daftar ulasan untuk suatu produk tertentu berdasarkan ID produk.
   Future<void> fetchProductReviews(String productId) async {
     try {
       final response = await ApiService.instance.get('/reviews/product/$productId');
@@ -148,6 +179,7 @@ class ProductProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Mengirim ulasan baru untuk produk tertentu.
   Future<void> submitReview({
     required String productId,
     required int rating,
@@ -174,6 +206,7 @@ class ProductProvider extends ChangeNotifier {
     }
   }
 
+  /// Menghapus ulasan yang dikirim pengguna berdasarkan ID ulasan.
   Future<void> deleteReview(String reviewId, String productId) async {
     try {
       await ApiService.instance.delete('/reviews/$reviewId');

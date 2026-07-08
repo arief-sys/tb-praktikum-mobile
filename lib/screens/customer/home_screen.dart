@@ -5,6 +5,9 @@ import '../../providers/product_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/product_card.dart';
 
+/// Halaman Utama untuk Pelanggan (HomeScreen).
+/// Menampilkan salam, filter pencarian produk, daftar kategori horizontal,
+/// dan grid daftar produk dengan sistem paginasi infinite scroll.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -19,14 +22,18 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    // Mendengarkan pergerakan scroll untuk memicu pagination load-more
     _scrollController.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final productProvider = Provider.of<ProductProvider>(context, listen: false);
+      // Mengambil daftar kategori dan produk saat pertama kali layar dibuka
       productProvider.fetchCategories();
       productProvider.fetchProducts(reset: true);
     });
   }
 
+  /// Memproses pergerakan scroll untuk mendeteksi scroll hingga mendekati batas bawah
+  /// guna memicu pemuatan halaman produk berikutnya (load more).
   void _onScroll() {
     final productProvider = Provider.of<ProductProvider>(context, listen: false);
     if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200) {
@@ -41,6 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
+  /// Menampilkan bottom sheet penyaringan dan pengurutan produk.
   void _showSortBottomSheet() {
     showModalBottomSheet(
       context: context,

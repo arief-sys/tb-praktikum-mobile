@@ -1,3 +1,4 @@
+/// Model data untuk item produk yang dimasukkan ke dalam keranjang belanja.
 class CartItemModel {
   final String id;
   final String cartId;
@@ -5,6 +6,7 @@ class CartItemModel {
   final int quantity;
   final String createdAt;
   
+  // Informasi detail produk yang digabungkan dari tabel produk
   final String productName;
   final double productPrice;
   final String productImageUrl;
@@ -22,6 +24,8 @@ class CartItemModel {
     required this.productStock,
   });
 
+  /// Membuat instance [CartItemModel] dari data JSON (Map).
+  /// Mengatasi perbedaan struktur database API (seperti key `product` atau `products`).
   factory CartItemModel.fromJson(Map<String, dynamic> json) {
     final productsJson = json['product'] ?? json['products'] ?? {};
     double price = 0.0;
@@ -42,9 +46,11 @@ class CartItemModel {
     );
   }
 
+  /// Menghitung total harga belanjaan untuk item ini (harga produk dikalikan kuantitas).
   double get subtotal => productPrice * quantity;
 }
 
+/// Model data utama untuk menampung seluruh keranjang belanja pengguna.
 class CartModel {
   final String cartId;
   final List<CartItemModel> items;
@@ -58,6 +64,8 @@ class CartModel {
     required this.grandTotal,
   });
 
+  /// Membuat instance [CartModel] dari data JSON.
+  /// Memetakan daftar item JSON menjadi list objek [CartItemModel].
   factory CartModel.fromJson(Map<String, dynamic> json) {
     final itemsList = (json['items'] as List?)
             ?.map((item) => CartItemModel.fromJson(item))

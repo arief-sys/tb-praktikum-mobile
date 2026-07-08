@@ -5,6 +5,8 @@ import '../../utils/helpers.dart';
 import '../../widgets/status_badge.dart';
 import '../../widgets/order_item_card.dart';
 
+/// Layar Detail Pesanan untuk menampilkan status pengiriman, alamat,
+/// detail produk yang dibeli, dan total harga pesanan tertentu.
 class OrderDetailScreen extends StatefulWidget {
   final String orderId;
 
@@ -19,10 +21,13 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Mengambil detail lengkap pesanan berdasarkan ID saat layar dibuka
       Provider.of<OrderProvider>(context, listen: false).fetchOrderDetail(widget.orderId);
     });
   }
 
+  /// Membuat stepper visual penanda status alur pengiriman pesanan (Pending -> Processing -> Shipped -> Delivered).
+  /// Menampilkan status pembatalan khusus jika transaksi dibatalkan.
   Widget _buildStatusStepper(String status, bool isDark) {
     final statusList = ['pending', 'processing', 'shipped', 'delivered'];
     final labels = ['Menunggu', 'Diproses', 'Dikirim', 'Selesai'];

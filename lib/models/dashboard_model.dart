@@ -1,3 +1,4 @@
+/// Model data untuk menampung jumlah transaksi pesanan berdasarkan statusnya masing-masing.
 class OrdersByStatus {
   final int pending;
   final int processing;
@@ -13,6 +14,7 @@ class OrdersByStatus {
     required this.cancelled,
   });
 
+  /// Membuat instance [OrdersByStatus] dari data JSON.
   factory OrdersByStatus.fromJson(Map<String, dynamic> json) {
     return OrdersByStatus(
       pending: json['pending'] ?? 0,
@@ -24,6 +26,9 @@ class OrdersByStatus {
   }
 }
 
+/// Model data utama untuk ringkasan statistik pada dashboard (khusus admin).
+/// Menampilkan statistik total produk, pesanan, pengguna, pendapatan kotor,
+/// dan pembagian status pesanan saat ini.
 class DashboardStatsModel {
   final int totalProducts;
   final int totalOrders;
@@ -39,6 +44,7 @@ class DashboardStatsModel {
     required this.ordersByStatus,
   });
 
+  /// Membuat instance [DashboardStatsModel] dari data JSON.
   factory DashboardStatsModel.fromJson(Map<String, dynamic> json) {
     double rev = 0.0;
     if (json['total_revenue'] != null) {
@@ -55,6 +61,8 @@ class DashboardStatsModel {
   }
 }
 
+/// Model data untuk menampilkan produk terlaris (paling banyak diminati).
+/// Menyimpan informasi jumlah produk terjual dan total pendapatan dari produk tersebut.
 class TopProductModel {
   final String productId;
   final String productName;
@@ -70,6 +78,7 @@ class TopProductModel {
     required this.totalRevenue,
   });
 
+  /// Membuat instance [TopProductModel] dari data JSON.
   factory TopProductModel.fromJson(Map<String, dynamic> json) {
     double rev = 0.0;
     if (json['total_revenue'] != null) {

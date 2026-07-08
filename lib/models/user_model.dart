@@ -1,10 +1,11 @@
+/// Model data untuk menampung profil informasi pengguna aplikasi (Customer atau Admin).
 class UserModel {
   final String id;
   final String email;
   final String fullName;
   final String phone;
   final String avatarUrl;
-  final String roleName;
+  final String roleName; // Menyimpan nama role seperti 'customer' atau 'admin'
   final String createdAt;
   final String updatedAt;
 
@@ -19,6 +20,8 @@ class UserModel {
     required this.updatedAt,
   });
 
+  /// Membuat instance [UserModel] dari data JSON.
+  /// Menangani ekstraksi nama role baik dari object Map maupun tipe String langsung.
   factory UserModel.fromJson(Map<String, dynamic> json) {
     String rName = 'customer';
     final roleData = json['role'];
@@ -40,6 +43,7 @@ class UserModel {
     );
   }
 
+  /// Mengonversi instance [UserModel] menjadi format Map JSON untuk payload API atau local storage.
   Map<String, dynamic> toJson() {
     return {
       'id': id,

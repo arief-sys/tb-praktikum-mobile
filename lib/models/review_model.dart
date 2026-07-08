@@ -1,3 +1,5 @@
+/// Model data untuk penilai/reviewer (pengguna yang memberikan ulasan).
+/// Menyimpan informasi profil ringkas berupa id, nama lengkap, dan url avatar.
 class ReviewerModel {
   final String id;
   final String fullName;
@@ -9,6 +11,7 @@ class ReviewerModel {
     required this.avatarUrl,
   });
 
+  /// Membuat instance [ReviewerModel] dari data JSON.
   factory ReviewerModel.fromJson(Map<String, dynamic> json) {
     return ReviewerModel(
       id: json['id'] ?? '',
@@ -18,6 +21,8 @@ class ReviewerModel {
   }
 }
 
+/// Model data utama untuk ulasan/review produk.
+/// Menyimpan id ulasan, nilai rating, teks komentar, data penilai [ReviewerModel], dan waktu pembuatan.
 class ReviewModel {
   final String id;
   final int rating;
@@ -35,6 +40,7 @@ class ReviewModel {
     required this.updatedAt,
   });
 
+  /// Membuat instance [ReviewModel] dari data JSON.
   factory ReviewModel.fromJson(Map<String, dynamic> json) {
     final reviewerJson = json['reviewer'] ?? {};
     

@@ -4,6 +4,7 @@ import 'admin_dashboard_screen.dart';
 import 'admin_orders_screen.dart';
 import '../customer/profile_screen.dart';
 
+/// Layout Utama untuk panel Admin yang mengelola navigasi bawah (bottom navigation).
 class AdminMainLayout extends StatefulWidget {
   const AdminMainLayout({super.key});
 
@@ -12,8 +13,10 @@ class AdminMainLayout extends StatefulWidget {
 }
 
 class _AdminMainLayoutState extends State<AdminMainLayout> {
+  // Indeks tab navigasi bawah yang sedang aktif
   int _currentIndex = 0;
 
+  // Daftar halaman/layar yang ditampilkan pada layout admin
   final List<Widget> _screens = [
     const AdminDashboardScreen(),
     const AdminOrdersScreen(),
@@ -26,7 +29,7 @@ class _AdminMainLayoutState extends State<AdminMainLayout> {
     final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
-      extendBody: true, // Content scrolls behind bottom bar
+      extendBody: true, // Memungkinkan konten di scroll di belakang navigasi bawah
       body: IndexedStack(
         index: _currentIndex,
         children: _screens,
@@ -92,6 +95,7 @@ class _AdminMainLayoutState extends State<AdminMainLayout> {
     );
   }
 
+  /// Membuat tombol item navigasi bawah dengan animasi visual bubble effect.
   Widget _buildNavItem({
     required int index,
     required String label,

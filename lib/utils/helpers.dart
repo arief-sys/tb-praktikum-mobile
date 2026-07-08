@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+/// Kelas helper untuk menyediakan fungsi utilitas yang sering digunakan di seluruh aplikasi,
+/// seperti pemformatan mata uang, tanggal, menampilkan snackbar, dan dialog konfirmasi.
 class AppHelpers {
+  /// Memformat objek numerik menjadi format mata uang Rupiah (IDR).
+  /// Contoh: 150000 -> "Rp 150.000"
   static String formatRupiah(num number) {
     final formatter = NumberFormat.currency(
       locale: 'id_ID',
@@ -11,6 +15,8 @@ class AppHelpers {
     return formatter.format(number);
   }
 
+  /// Memformat string tanggal ISO 8601 menjadi format bahasa Indonesia yang lebih mudah dibaca.
+  /// Contoh: "2026-07-08T06:09:05Z" -> "08 Jul 2026, 06:09"
   static String formatDate(String dateTimeStr) {
     if (dateTimeStr.isEmpty) return '-';
     try {
@@ -28,6 +34,8 @@ class AppHelpers {
     }
   }
 
+  /// Menampilkan SnackBar dengan gaya terapung (floating) dan sudut membulat.
+  /// Memiliki skema warna berbeda untuk pesan sukses (teal) dan error (redAccent).
   static void showSnackBar(BuildContext context, String message, {bool isError = false}) {
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
@@ -44,6 +52,8 @@ class AppHelpers {
     );
   }
 
+  /// Menampilkan dialog konfirmasi dengan opsi 'Ya' (true) dan 'Batal' (false).
+  /// Menerima penyesuaian teks tombol dan warna tombol konfirmasi.
   static Future<bool> showConfirmationDialog(
     BuildContext context, {
     required String title,
