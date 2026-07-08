@@ -62,15 +62,11 @@ Aplikasi **BinaMart** ini mengonsumsi REST API Supabase + Express secara penuh d
 
 | 1. Splash & Login Screen | 2. Katalog & Filter Chip | 3. Detail Produk & Ulasan |
 | :---: | :---: | :---: |
-| <img src="https://github.com/user-attachments/assets/c37e7be8-80b0-4ebb-8527-bff748ce3b82" width="300"/> | <img src="https://github.com/user-attachments/assets/44adf374-15f6-48f5-b54d-9703c66f8680" width="300"/> | <img src="https://github.com/user-attachments/assets/0ac72f4b-4c3f-44b6-a211-c95cdfde1e04" width="300" />
- |
+| <img src="https://github.com/user-attachments/assets/c37e7be8-80b0-4ebb-8527-bff748ce3b82" width="300"/> | <img src="https://github.com/user-attachments/assets/44adf374-15f6-48f5-b54d-9703c66f8680" width="300"/> | <img src="https://github.com/user-attachments/assets/0ac72f4b-4c3f-44b6-a211-c95cdfde1e04" width="300" /> |
 
 | 4. Keranjang Belanja | 5. Riwayat Pesanan Customer | 6. Admin Dashboard Stats |
 | :---: | :---: | :---: |
-| <img src="https://github.com/user-attachments/assets/4339ecf5-8b7e-41e2-b9df-20b3602e2897" width="300"/>
- | <img src="https://github.com/user-attachments/assets/08555d6f-ba84-474f-a078-247ed419f055" width="300" />
- | <img src="https://github.com/user-attachments/assets/207e0bb6-bc4d-4795-9531-50fb39629148" width="300" />
- |
+| <img src="https://github.com/user-attachments/assets/4339ecf5-8b7e-41e2-b9df-20b3602e2897" width="300"/> | <img src="https://github.com/user-attachments/assets/08555d6f-ba84-474f-a078-247ed419f055" width="300" /> | <img src="https://github.com/user-attachments/assets/207e0bb6-bc4d-4795-9531-50fb39629148" width="300" /> |
 
 *Catatan: Pastikan Anda menaruh file screenshot pada folder `release/screenshots/` sebelum melakukan git push.*
 
